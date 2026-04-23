@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Happy Birthday, My Love! ✨</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none; /* prevents accidental text selection on interactive elements */
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #ff9a9e 0%, #fad0c4 50%, #fad0c4 100%);
+            font-family: 'Poppins', 'Segoe UI', 'Dancing Script', cursive, system-ui, -apple-system, 'BlinkMacSystemFont', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background animation */
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 1.8rem;
+            opacity: 0.7;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 0 6px rgba(255,80,120,0.4));
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* main card container */
+        .birthday-card {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            width: 100%;
+            background: rgba(255, 248, 245, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 68px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.2), 0 0 0 12px rgba(255, 220, 210, 0.6), 0 0 0 6px rgba(255, 160, 140, 0.8);
+            padding: 2rem 2rem 2.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            animation: cardGlow 2.2s infinite alternate;
+        }
+
+        @keyframes cardGlow {
+            0% {
+                box-shadow: 0 30px 45px rgba(0, 0, 0, 0.2), 0 0 0 12px rgba(255, 220, 210, 0.6), 0 0 0 6px rgba(255, 160, 140, 0.8);
+            }
+            100% {
+                box-shadow: 0 35px 55px rgba(0, 0, 0, 0.25), 0 0 0 15px rgba(255, 200, 190, 0.9), 0 0 0 8px rgba(255, 120, 100, 0.9);
+            }
+        }
+
+        .birthday-card:hover {
+            transform: scale(1.01);
+        }
+
+        /* decorative sparkle header */
+        .sparkle {
+            font-size: 3.2rem;
+            letter-spacing: 12px;
+            animation: sparklePulse 1.4s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes sparklePulse {
+            0% {
+                text-shadow: 0 0 2px gold, 0 0 6px #ffb347;
+                opacity: 0.7;
+            }
+            100% {
+                text-shadow: 0 0 14px #ffdf80, 0 0 22px #ffaa33;
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-size: 3rem;
+            background: linear-gradient(135deg, #e65c5c, #ff9f4a, #ff6f91);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0 0.3rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            animation: textFloating 3s ease-in-out infinite;
+        }
+
+        @keyframes textFloating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-6px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        .name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: #c4415e;
+            background: rgba(255, 225, 215, 0.7);
+            display: inline-block;
+            padding: 0 20px;
+            border-radius: 100px;
+            margin: 0.5rem 0;
+            backdrop-filter: blur(2px);
+        }
+
+        .message {
+            font-size: 1.35rem;
+            color: #5e2a3c;
+            background: #fff2edb3;
+            padding: 1rem 1.2rem;
+            border-radius: 48px;
+            margin: 1.2rem 0;
+            line-height: 1.5;
+            font-weight: 500;
+            box-shadow: inset 0 0 6px #ffcdb5, 0 8px 18px rgba(0, 0, 0, 0.05);
+        }
+
+        /* photo / cake area */
+        .cake-zone {
+            margin: 1rem 0 1rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+
+        .cake-icon {
+            font-size: 5.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.2));
+            animation: bounceCake 2s infinite ease;
+            display: inline-block;
+        }
+
+        @keyframes bounceCake {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-12px) rotate(3deg);
+            }
+        }
+
+        .cake-icon:active {
+            transform: scale(0.92);
+        }
+
+        .candle-glow {
+            transition: 0.2s;
+        }
+
+        /* special wish reveal */
+        .secret-wish {
+            background: #ffefd6;
+            border-radius: 48px;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #b13e55;
+            border-left: 6px solid #ff8a6f;
+            border-right: 6px solid #ff8a6f;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            opacity: 0;
+            transform: scale(0.9);
+            visibility: hidden;
+            backdrop-filter: blur(4px);
+        }
+
+        .secret-wish.show {
+            opacity: 1;
+            transform: scale(1);
+            visibility: visible;
+            margin-top: 1.2rem;
+            animation: gentlePop 0.5s ease-out;
+        }
+
+        @keyframes gentlePop {
+            0% {
+                opacity: 0;
+                transform: scale(0.7);
+            }
+            80% {
+                transform: scale(1.02);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* interactive gift button */
+        .gift-section {
+            margin: 1.5rem 0 1rem;
+        }
+
+        .gift-btn {
+            background: linear-gradient(110deg, #ff758c, #ff7eb3);
+            border: none;
+            padding: 14px 32px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            font-family: inherit;
+            color: white;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s;
+            box-shadow: 0 8px 18px rgba(230, 70, 100, 0.4);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gift-btn:hover {
+            transform: translateY(-5px);
+            background: linear-gradient(110deg, #ff5f7c, #ff6f9f);
+            box-shadow: 0 18px 28px rgba(230, 70, 100, 0.5);
+        }
+
+        .gift-btn:active {
+            transform: translateY(2px);
+        }
+
+        .hidden-message-box {
+            background: rgba(255, 241, 230, 0.95);
+            border-radius: 48px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #8f3b4b;
+            border: 2px dashed #ffad9a;
+            transition: all 0.4s;
+            opacity: 0;
+            transform: translateY(20px);
+            visibility: hidden;
+        }
+
+        .hidden-message-box.revealed {
+            opacity: 1;
+            transform: translateY(0);
+            visibility: visible;
+        }
+
+        /* countdown / small timer */
+        .love-timer {
+            margin: 1rem 0 0.8rem;
+            font-size: 0.9rem;
+            background: #ffe8e0;
+            border-radius: 50px;
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            font-weight: 600;
+            color: #bf4c6b;
+        }
+
+        /* footer small text */
+        .footer-note {
+            margin-top: 1.5rem;
+            font-size: 0.75rem;
+            opacity: 0.7;
+            color: #aa6b7c;
+        }
+
+        /* responsive */
+        @media (max-width: 550px) {
+            .birthday-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 2.3rem;
+            }
+            .name {
+                font-size: 2rem;
+            }
+            .message {
+                font-size: 1.05rem;
+            }
+            .cake-icon {
+                font-size: 4rem;
+            }
+            .gift-btn {
+                padding: 10px 22px;
+                font-size: 1.1rem;
+            }
+        }
+
+        /* confetti canvas */
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        button, .cake-icon {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="floating-hearts" id="hearts-container"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<div class="birthday-card">
+    <div class="sparkle">
+        ✨🎂✨
+    </div>
+    <h1>Happy Birthday, Sweetheart!</h1>
+    <div class="name">
+        💖 My Gorgeous Girlfriend 💖
+    </div>
+    <div class="message">
+        Every day with you feels like a celebration, but today is extra magical.<br>
+        You make my world brighter, my heart lighter, and my soul happier. <br>
+        🎀 Wishing you all the love & joy you deserve! 🎀
+    </div>
+
+    <div class="cake-zone">
+        <div class="cake-icon" id="cakeButton">
+            🎂✨
+        </div>
+        <div class="love-timer" id="timerText">
+            💝 Love you more than all the stars 💝
+        </div>
+        <!-- secret wish that appears after cake click -->
+        <div class="secret-wish" id="secretWish">
+            🕯️ Make a wish, my love! 🕯️<br>
+            I wish you endless smiles, all your dreams come true,<br>
+            and a lifetime of happiness by my side. I love you! 💕
+        </div>
+    </div>
+
+    <div class="gift-section">
+        <button class="gift-btn" id="giftRevealBtn">
+            🎁 Open your surprise 🎁
+        </button>
+        <div class="hidden-message-box" id="hiddenMessageBox">
+            🌹🌹🌹 <strong>For You, My Queen</strong> 🌹🌹🌹<br><br>
+            You are the most amazing person in my life. Every laugh we share, every hug, 
+            every little moment — I treasure them all. Today, I celebrate YOU and everything you are. 
+            Thank you for being my partner, my best friend, and my greatest love. 
+            May this year bring you everything you've wished for and more. 
+            <br><br>
+            🥂 To forever with you 🥂 <br>
+            With all my heart, <br>
+            Your loving boyfriend 💌
+        </div>
+    </div>
+    <div class="footer-note">
+        ❤️ Click the cake for a special wish · Tap the gift for a love letter ❤️
+    </div>
+</div>
+
+<script>
+    (function() {
+        // **********
+        // 1) Floating hearts generator (background animation)
+        // **********
+        const heartsContainer = document.getElementById('hearts-container');
+        const HEART_SYMBOLS = ['❤️', '💖', '💗', '💓', '💕', '💘', '💝', '🌸', '✨', '🎀'];
+        
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            const randomHeart = HEART_SYMBOLS[Math.floor(Math.random() * HEART_SYMBOLS.length)];
+            heart.innerHTML = randomHeart;
+            const size = Math.floor(Math.random() * 24) + 18; // 18px to 42px
+            heart.style.fontSize = size + 'px';
+            heart.style.left = Math.random() * 100 + '%';
+            const duration = Math.random() * 8 + 5; // 5-13 seconds
+            heart.style.animationDuration = duration + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.opacity = Math.random() * 0.6 + 0.3;
+            heartsContainer.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000);
+        }
+        
+        // generate hearts regularly
+        setInterval(createHeart, 450);
+        for(let i = 0; i < 20; i++) {
+            setTimeout(createHeart, i * 200);
+        }
+
+        // **********
+        // 2) Confetti effect using canvas (simple yet beautiful)
+        // **********
+        const canvas = document.getElementById('confetti-canvas');
+        let ctx = canvas.getContext('2d');
+        let animationId = null;
+        let particles = [];
+        let confettiActive = false;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            if (confettiActive) drawConfettiLoop();
+        });
+        
+        class ConfettiParticle {
+            constructor(x, y, size, color, speedX, speedY, rotation, spin) {
+                this.x = x;
+                this.y = y;
+                this.size = size;
+                this.color = color;
+                this.speedX = speedX;
+                this.speedY = speedY;
+                this.rotation = rotation;
+                this.spin = spin;
+                this.opacity = 1;
+            }
+            draw() {
+                if (!ctx) return;
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.rotate(this.rotation);
+                ctx.globalAlpha = this.opacity;
+                ctx.fillStyle = this.color;
+                ctx.fillRect(-this.size/2, -this.size/2, this.size, this.size);
+                ctx.restore();
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                this.speedY += 0.2; // gravity
+                this.rotation += this.spin;
+                this.opacity -= 0.008;
+                return this.opacity > 0 && this.y < canvas.height + 100;
+            }
+        }
+
+        function burstConfetti() {
+            if (animationId) cancelAnimationFrame(animationId);
+            confettiActive = true;
+            particles = [];
+            const colors = ['#ff5e7c', '#ff9f4a', '#ffd966', '#ff85a1', '#c44569', '#f7b05e', '#e84393'];
+            const particleCount = 220;
+            for (let i = 0; i < particleCount; i++) {
+                const x = canvas.width / 2 + (Math.random() - 0.5) * 140;
+                const y = canvas.height / 2 - 70;
+                const size = Math.random() * 9 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const speedX = (Math.random() - 0.5) * 7;
+                const speedY = (Math.random() - 0.7) * -8 - 3;
+                const rotation = Math.random() * Math.PI * 2;
+                const spin = (Math.random() - 0.5) * 0.2;
+                particles.push(new ConfettiParticle(x, y, size, color, speedX, speedY, rotation, spin));
+            }
+            drawConfettiLoop();
+            setTimeout(() => {
+                if (animationId && !particles.length) {
+                    cancelAnimationFrame(animationId);
+                    animationId = null;
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiActive = false;
+                } else {
+                    // after 3 secs force cleanup if needed
+                    setTimeout(() => {
+                        if (animationId && particles.length === 0) {
+                            cancelAnimationFrame(animationId);
+                            animationId = null;
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+                            confettiActive = false;
+                        }
+                    }, 3000);
+                }
+            }, 5000);
+        }
+        
+        function drawConfettiLoop() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            let anyAlive = false;
+            for (let i = 0; i < particles.length; i++) {
+                const alive = particles[i].update();
+                if (alive) {
+                    anyAlive = true;
+                    particles[i].draw();
+                } else {
+                    particles.splice(i,1);
+                    i--;
+                }
+            }
+            if (anyAlive) {
+                animationId = requestAnimationFrame(drawConfettiLoop);
+            } else {
+                cancelAnimationFrame(animationId);
+                animationId = null;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                confettiActive = false;
+            }
+        }
+        
+        // **********
+        // 3) Cake click interaction (shows secret wish + confetti + candle blow vibe)
+        // **********
+        const cakeBtn = document.getElementById('cakeButton');
+        const secretWishDiv = document.getElementById('secretWish');
+        
+        cakeBtn.addEventListener('click', () => {
+            // Show secret wish with animation
+            secretWishDiv.classList.add('show');
+            // Burst confetti for magical wish
+            burstConfetti();
+            // additional effect: add temporary candle flicker animation to cake icon
+            cakeBtn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                cakeBtn.style.transform = '';
+            }, 200);
+            // Also update timer text to something cute temporary
+            const timerSpan = document.getElementById('timerText');
+            const originalText = timerSpan.innerHTML;
+            timerSpan.innerHTML = '🎂✨ Wish granted! You are my everything ✨🎂';
+            setTimeout(() => {
+                timerSpan.innerHTML = originalText;
+            }, 2500);
+            // if the wish was already shown, we still burst confetti for extra happiness
+        });
+        
+        // **********
+        // 4) Gift button reveal love letter + extra confetti + spark
+        // **********
+        const giftBtn = document.getElementById('giftRevealBtn');
+        const hiddenMsgBox = document.getElementById('hiddenMessageBox');
+        
+        giftBtn.addEventListener('click', () => {
+            if (!hiddenMsgBox.classList.contains('revealed')) {
+                hiddenMsgBox.classList.add('revealed');
+                burstConfetti(); // double confetti for extra celebration
+                // also trigger heart explosion visual: create some extra flying hearts quickly
+                for(let i=0; i<12; i++) {
+                    setTimeout(() => createHeart(), i*50);
+                }
+                // change button text temporarily to show it's opened
+                const originalBtnText = giftBtn.innerHTML;
+                giftBtn.innerHTML = '💌 Letter Unlocked! 💌';
+                setTimeout(() => {
+                    giftBtn.innerHTML = originalBtnText;
+                }, 2000);
+            } else {
+                // if already revealed, just trigger confetti again for fun
+                burstConfetti();
+                for(let i=0;i<8;i++) setTimeout(()=>createHeart(), i*40);
+                giftBtn.style.transform = 'scale(0.97)';
+                setTimeout(() => giftBtn.style.transform = '', 150);
+            }
+        });
+        
+        // bonus: initial timer / countdown alternative (just a sweet rotating message)
+        const timerDiv = document.getElementById('timerText');
+        const messages = [
+            '💝 Love you more than all the stars 💝',
+            '🎈 Best girlfriend ever! 🎈',
+            '✨ Every day is brighter with you ✨',
+            '🌸 You are my sunshine 🌸',
+            '🎂 Today is YOUR day, beautiful! 🎂'
+        ];
+        let idx = 0;
+        setInterval(() => {
+            if (!document.hidden) {
+                idx = (idx + 1) % messages.length;
+                timerDiv.innerHTML = messages[idx];
+            }
+        }, 4000);
+        
+        // on window load ensure canvas size and small animation
+        window.addEventListener('load', () => {
+            resizeCanvas();
+            // small little intro burst after 1 second (delicate)
+            setTimeout(() => {
+                // tiny confetti greeting
+                burstConfetti();
+            }, 800);
+            // preload secret wish hidden initially but can be revealed only on click, good
+        });
+        
+        // optional: mouse move effect for sparkle trail? not needed but cute add light effect
+        // but clean enough.
+            })();
+</script>
+</body>
+</html>

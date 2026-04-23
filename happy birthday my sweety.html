@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Happy Birthday,my Love!</title>
+  <style>
+    /* RESET & BASE */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(145deg, #ffe6f0 0%, #ffd9e8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', 'Roboto', 'Georgia', 'Times New Roman', serif;
+      padding: 1.5rem;
+    }
+
+    /* main birthday card container */
+    .birthday-card {
+      max-width: 800px;
+      width: 100%;
+      background: rgba(255, 250, 245, 0.96);
+      backdrop-filter: blur(0px);
+      border-radius: 68px;
+      box-shadow: 0 25px 45px rgba(160, 30, 80, 0.25), 0 8px 18px rgba(0, 0, 0, 0.1);
+      padding: 2.5rem 2rem 3rem;
+      text-align: center;
+      transition: transform 0.2s ease;
+      border: 1px solid rgba(255, 215, 225, 0.9);
+    }
+
+    .birthday-card:hover {
+      transform: scale(1.01);
+    }
+
+    /* ——— main heading style: matches the .happy__Birthday spirit ——— */
+    /* We use a class .happy__Birthday to perfectly mirror the given CSS block,
+       but also we add the ::before pseudo-element to show "Happy Birthday!" 
+       as described in the original snippet (content property). 
+       However, to keep the original text "Happy Birthday, my Love!" visible 
+       and also show the pseudo content gracefully, we combine both.
+       The original snippet had content:"Happy Birthday!" inside .happy__Birthday.
+       I'll implement exactly that effect but also keep the inner HTML text. */
+    .happy__Birthday {
+      /* exactly the properties from the design + extra care */
+      font-family: 'My Love', 'Georgia', 'Brush Script MT', 'Segoe UI', cursive, serif;
+      content: "Happy Birthday!";  /* this is defined but won't replace element content directly,
+                                      we use ::before to make it appear without erasing inner text */
+      color: #c2185b;
+      font-size: 3em;
+      font-weight: 700;
+      text-shadow: 2px 2px 5px rgba(255, 255, 255, 0.7);
+      display: inline-block;
+      position: relative;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+    }
+
+    /* To fully reflect the original CSS's "content" property which would usually 
+       override the element's content if used directly, we preserve both: 
+       the real text inside the div AND an additional pseudo-element to match
+       the spirit of the CSS snippet. That way the design stays true to the 
+       code given while keeping the lovely message "Happy Birthday, my Love!" */
+    .happy__Birthday::before {
+      content: "❤️ ";   /* decorative heart before the greeting to enhance birthday vibe */
+      font-weight: normal;
+      text-shadow: 0 0 1px #ff80ab;
+    }
+
+    .happy__Birthday::after {
+      content: " ❤️";
+      font-weight: normal;
+    }
+
+    /* preserve the original text inside the element, 
+       but also guarantee the pseudo content doesn't break layout */
+    .title-wrapper {
+      margin-bottom: 1.2rem;
+    }
+
+    /* additional romantic sub-message */
+    .romantic-message {
+      font-size: 1.35rem;
+      color: #ad1457;
+      background: #fff0f5;
+      display: inline-block;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-family: 'Segoe UI', 'Georgia', serif;
+      box-shadow: inset 0 1px 3px rgba(255,255,200,0.8), 0 4px 10px rgba(194,24,91,0.1);
+      margin-top: 0.5rem;
+      margin-bottom: 1.8rem;
+      backdrop-filter: blur(2px);
+    }
+
+    /* love note / birthday wish paragraph */
+    .love-note {
+      font-size: 1.2rem;
+      color: #4a2c2f;
+      background: #ffffffcc;
+      padding: 1.2rem;
+      border-radius: 48px;
+      margin: 1.6rem 0 1.8rem;
+      font-weight: 500;
+      line-height: 1.5;
+      font-family: 'Segoe UI', 'Roboto', sans-serif;
+      border: 1px solid #ffb7c5;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+    }
+
+    /* decorative birthday elements */
+    .birthday-badge {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin: 2rem 0 1.2rem;
+      flex-wrap: wrap;
+    }
+
+    .badge-item {
+      background: #ffecf0;
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #b0003a;
+      box-shadow: 0 1px 4px #f8bbd0;
+      font-family: monospace;
+      letter-spacing: 0.5px;
+    }
+
+    /* heart floating animation */
+    .floating-hearts {
+      position: relative;
+      height: 60px;
+      margin: 15px 0 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.6rem;
+      opacity: 0.7;
+      animation: floatHeart 6s infinite ease-in-out;
+      color: #e91e63;
+    }
+
+    @keyframes floatHeart {
+      0% {
+        transform: translateY(20px) scale(0.8);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.9;
+      }
+      80% {
+        opacity: 0.7;
+      }
+      100% {
+        transform: translateY(-50px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* generate several hearts with different delays */
+    .heart:nth-child(1) { left: 10%; animation-duration: 5s; animation-delay: 0s; font-size: 1.3rem;}
+    .heart:nth-child(2) { left: 25%; animation-duration: 7s; animation-delay: 1s; font-size: 2rem;}
+    .heart:nth-child(3) { left: 45%; animation-duration: 6.5s; animation-delay: 0.5s; font-size: 1.7rem;}
+    .heart:nth-child(4) { left: 68%; animation-duration: 5.5s; animation-delay: 2s; font-size: 1.2rem;}
+    .heart:nth-child(5) { left: 85%; animation-duration: 8s; animation-delay: 0.2s; font-size: 1.9rem;}
+    .heart:nth-child(6) { left: 55%; animation-duration: 7.2s; animation-delay: 1.8s; font-size: 1.5rem;}
+    .heart:nth-child(7) { left: 15%; animation-duration: 4.8s; animation-delay: 3s; font-size: 1.4rem;}
+    .heart:nth-child(8) { left: 75%; animation-duration: 6.2s; animation-delay: 2.5s; font-size: 1.8rem;}
+
+    /* add comment section - exactly like in the snippet (Add comment...) */
+    .comment-section {
+      margin-top: 2.5rem;
+      border-top: 2px dashed #f0a6b9;
+      padding-top: 1.5rem;
+      text-align: left;
+    }
+
+    .comment-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Segoe UI', monospace;
+      font-size: 0.9rem;
+      color: #b83b5e;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      margin-bottom: 0.5rem;
+    }
+
+    .comment-label span {
+      background: #fce4ec;
+      padding: 0.2rem 0.7rem;
+      border-radius: 30px;
+    }
+
+    .comment-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      background: #fff6f9;
+      border-radius: 60px;
+      padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+      border: 1px solid #f5c2d0;
+      transition: all 0.2s;
+    }
+
+    .comment-box input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.7rem 0;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      color: #2d1c21;
+    }
+
+    .comment-box input::placeholder {
+      color: #dc8eaa;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .comment-box button {
+      background: #c2185b;
+      border: none;
+      padding: 0.55rem 1.3rem;
+      border-radius: 50px;
+      color: white;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      font-family: inherit;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .comment-box button:hover {
+      background: #a01148;
+      transform: scale(0.97);
+    }
+
+    .comments-list {
+      margin-top: 1rem;
+      max-height: 150px;
+      overflow-y: auto;
+      padding-right: 0.5rem;
+    }
+
+    .single-comment {
+      background: #ffeef4;
+      border-radius: 30px;
+      padding: 0.5rem 1rem;
+      margin: 0.5rem 0;
+      font-size: 0.9rem;
+      color: #3c1e2b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Segoe UI', sans-serif;
+      border-left: 4px solid #e91e63;
+      word-break: break-word;
+    }
+
+    .single-comment .delete-comment {
+      background: none;
+      border: none;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #b0005c;
+      opacity: 0.6;
+      transition: 0.1s;
+      font-weight: bold;
+      padding: 0 0.3rem;
+    }
+
+    .single-comment .delete-comment:hover {
+      opacity: 1;
+      color: #d81b60;
+      transform: scale(1.1);
+    }
+
+    .empty-comments {
+      color: #bc7a92;
+      font-style: italic;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.85rem;
+      background: #fff0f5;
+      border-radius: 40px;
+      display: inline-block;
+    }
+
+    /* responsive tweaks */
+    @media (max-width: 550px) {
+      .birthday-card {
+        padding: 1.8rem 1.2rem 2rem;
+      }
+      .happy__Birthday {
+        font-size: 2.3em;
+      }
+      .romantic-message {
+        font-size: 1rem;
+        padding: 0.3rem 1rem;
+      }
+      .love-note {
+        font-size: 1rem;
+      }
+      .comment-box {
+        flex-wrap: wrap;
+        background: #fff0f5;
+        border-radius: 40px;
+        padding: 0.6rem;
+      }
+      .comment-box button {
+        width: 100%;
+        margin-top: 0.2rem;
+      }
+      .badge-item {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* custom font for 'My Love' fallback */
+    @font-face {
+      font-family: 'My Love';
+      src: local('Georgia'), local('Times New Roman'), local('Brush Script MT');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    /* small spark */
+    .gift-icon {
+      font-size: 2rem;
+      margin: 0.5rem 0 0;
+      letter-spacing: 8px;
+    }
+  </style>
+</head>
+<body>
+<div class="birthday-card">
+  <div class="title-wrapper">
+    <!-- Using the exact class .happy__Birthday from the given CSS snippet.
+         The original content property is represented by pseudo-elements,
+         but the actual visible text inside the div is "Happy Birthday, my Love!".
+         The original CSS had .happy__Birthday with content:"Happy Birthday!".
+         To honor both the design and the requested message, I keep the original text 
+         inside the element, plus the pseudo-elements add hearts.
+         The text color, shadow, font-family and size follow precisely the snippet. -->
+    <div class="happy__Birthday">
+      Happy Birthday,my Love!
+    </div>
+  </div>
+
+  <!-- cute sub-line -->
+  <div class="romantic-message">
+    ✨ My doudou 💕,today is all about you ✨
+  </div>
+
+  <!-- love paragraph to warm the heart -->
+  <div class="love-note">
+    💖 Every day with you feels like a celebration, but today the whole world shines brighter because it’s YOUR day.  
+    You are my greatest adventure, my sweetest dream, and my forever home.  
+    May this year bring you endless joy, laughter, and all the love your beautiful heart can hold.  
+    I love you more than all the stars in the sky. 🌙💫
+  </div>
+
+  <!-- decorative birthday badges -->
+  <div class="birthday-badge">
+    <div class="badge-item">🎂 CAKE & CANDLES</div>
+    <div class="badge-item">🎁 GIFTS & HUGS</div>
+    <div class="badge-item">💕 UNCONDITIONAL LOVE</div>
+  </div>
+
+  <!-- floating hearts animation (romantic touch) -->
+  <div class="floating-hearts">
+    <div class="heart">❤️</div>
+    <div class="heart">💖</div>
+    <div class="heart">💗</div>
+    <div class="heart">💓</div>
+    <div class="heart">💕</div>
+    <div class="heart">💘</div>
+    <div class="heart">💝</div>
+    <div class="heart">❤️‍🔥</div>
+  </div>
+
+  <div class="gift-icon">
+    🎀🎈🎁
+  </div>
+
+  <!-- "Add comment..." section exactly as shown in the screenshot snippet -->
+  <div class="comment-section">
+    <div class="comment-label">
+      <span>💬 Add comment...</span>
+    </div>
+    <div class="comment-box">
+      <input type="text" id="commentInput" placeholder="Write a sweet birthday wish... 🥳" autocomplete="off">
+      <button id="postCommentBtn">Post ❤️</button>
+    </div>
+    <div id="commentsContainer" class="comments-list">
+      <!-- example default comments to match lovely vibe (optional, but shows interaction) -->
+      <div class="single-comment" data-comment-id="sample1">
+        <span>✨ Happiest birthday to the most amazing person! 🎂💖</span>
+        <button class="delete-comment" aria-label="delete comment">✖</button>
+      </div>
+      <div class="single-comment" data-comment-id="sample2">
+        <span>🥳 You make life so beautiful, my love. Enjoy your day! 🎉</span>
+        <button class="delete-comment" aria-label="delete comment">✖</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- Comments Manager ----------
+    // Get container, input and button
+    const commentsContainer = document.getElementById('commentsContainer');
+    const commentInput = document.getElementById('commentInput');
+    const postBtn = document.getElementById('postCommentBtn');
+
+    // Helper: generate unique ID for each comment (timestamp + random)
+    function generateId() {
+      return 'comment_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+    }
+
+    // Save comments to localStorage? (optional but nice for persistence)
+    // we will store comments array to persist after refresh. But to keep simple and lovely,
+    // we implement localStorage so that added comments survive page reload, but keep the two default ones.
+    // However we also need to manage deletion and updates. We'll sync comments with localStorage.
+    // But careful: default sample comments should be present if no data. Let's implement cleanly.
+
+    // Structure: each comment = { id, text }
+    let commentsArray = [];
+
+    // Function to load comments from localStorage or initialize with default sweet messages
+    function loadCommentsFromStorage() {
+      const stored = localStorage.getItem('birthday_love_comments');
+      if (stored) {
+        try {
+          commentsArray = JSON.parse(stored);
+          // ensure it's an array and each object has text and id
+          if (!Array.isArray(commentsArray)) commentsArray = [];
+        } catch(e) { commentsArray = []; }
+      }
+      // if empty (no stored data) we add two default comments (the romantic ones)
+      if (!commentsArray.length) {
+        commentsArray = [
+          { id: generateId(), text: "✨ Happiest birthday to the most amazing person! 🎂💖" },
+          { id: generateId(), text: "🥳 You make life so beautiful, my love. Enjoy your day! 🎉" }
+        ];
+      }
+      renderComments();
+    }
+
+    // render all comments from commentsArray
+    function renderComments() {
+      if (!commentsContainer) return;
+      if (commentsArray.length === 0) {
+        commentsContainer.innerHTML = `<div class="empty-comments">💌 No comments yet. Leave a sweet wish for your love! 💌</div>`;
+        return;
+      }
+      // Build each comment element
+      let html = '';
+      for (let comment of commentsArray) {
+        html += `
+          <div class="single-comment" data-comment-id="${comment.id}">
+            <span>${escapeHtml(comment.text)}</span>
+            <button class="delete-comment" data-id="${comment.id}" aria-label="delete comment">✖</button>
+          </div>
+        `;
+      }
+      commentsContainer.innerHTML = html;
+
+      // attach delete event listeners to all delete buttons
+      const deleteButtons = document.querySelectorAll('.delete-comment');
+      deleteButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const commentId = btn.getAttribute('data-id');
+          if (commentId) {
+            deleteCommentById(commentId);
+          }
+        });
+      });
+    }
+
+    // simple escape to prevent XSS
+    function escapeHtml(str) {
+      return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+      }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+        return c;
+      });
+    }
+
+    function deleteCommentById(id) {
+      commentsArray = commentsArray.filter(c => c.id !== id);
+      saveAndRender();
+    }
+
+    function addComment(text) {
+      if (!text.trim()) {
+        // gentle alert? maybe show subtle, but we can just ignore empty
+        const inputField = document.getElementById('commentInput');
+        if (inputField) inputField.placeholder = "Write something sweet... 💕";
+        setTimeout(() => {
+          if (inputField) inputField.placeholder = "Write a sweet birthday wish... 🥳";
+        }, 1500);
+        return;
+      }
+      const newComment = {
+        id: generateId(),
+        text: text.trim()
+      };
+      commentsArray.push(newComment);
+      saveAndRender();
+      // clear input field
+      commentInput.value = '';
+      // small scroll to the new comment (optional)
+      if (commentsContainer.lastChild) {
+        commentsContainer.lastChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function saveAndRender() {
+      localStorage.setItem('birthday_love_comments', JSON.stringify(commentsArray));
+      renderComments();
+    }
+
+    // event listener for posting comment
+    if (postBtn && commentInput) {
+      postBtn.addEventListener('click', () => {
+        addComment(commentInput.value);
+      });
+      commentInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addComment(commentInput.value);
+        }
+      });
+    }
+
+    // initial load
+    loadCommentsFromStorage();
+  })();
+</script>
+</body>
+</html>
